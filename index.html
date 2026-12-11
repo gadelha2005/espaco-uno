@@ -861,6 +861,10 @@
         gap: 28px;
         margin-top: 56px;
       }
+      .socios-carousel {
+        max-width: 420px;
+        margin: 56px auto 0;
+      }
       .director-card {
         background: #fff;
         border: 1px solid var(--border);
@@ -2089,30 +2093,46 @@
       <div class="diretoria-grid">
         <div class="director-card reveal">
           <div class="director-photo">
-            <div class="director-placeholder">
-              <div class="director-initials">RF</div>
-            </div>
+            <img src="images/diretor-renata.jpg" alt="Dra. Renata Forti" />
           </div>
           <div class="director-info">
-            <div class="director-name">Dra. Renata Forti</div>
+            <div class="director-name">Renata Monteiro e Forti – CRP 11\1730</div>
             <div class="director-role">Psicóloga &middot;</div>
             <p class="director-bio">
-              Psicóloga há mais de 25 anos -Apaixonada por unir neurociência,
-              educação parental e sócio emocional para ajudar famílias
+              Psicóloga com mais de 25 anos de experiência no atendimento de crianças, adolescentes e famílias. Especialista em Neuropsicologia, Desenvolvimento Infantil, Gestalt-Terapia, Terapia familiar e TCC.
+sócia administradora da clínica espaço uno e do Fora da caixa experiências.
             </p>
           </div>
         </div>
         <div class="director-card reveal">
           <div class="director-photo">
-            <div class="director-placeholder">
-              <div class="director-initials">AA</div>
-            </div>
+            <img
+              src="images/diretor-adriano.jpg"
+              alt="Dr. Adriano Araujo Holanda"
+            />
           </div>
           <div class="director-info">
             <div class="director-name">Dr. Adriano Araujo Holanda</div>
             <div class="director-role">Psicólogo &middot;</div>
             <p class="director-bio">Psícologo</p>
           </div>
+        </div>
+      </div>
+
+      <div class="socios-carousel reveal">
+        <div class="sobre-img-main sc">
+          <div class="sc-track">
+            <img src="images/socios-dupla-1.jpg" alt="Dra. Renata Forti e Dr. Adriano Araujo Holanda" />
+            <img src="images/socios-dupla-2.jpg" alt="Dra. Renata Forti e Dr. Adriano Araujo Holanda" />
+            <img src="images/socios-dupla-3.jpg" alt="Dra. Renata Forti e Dr. Adriano Araujo Holanda" />
+            <img src="images/socios-dupla-4.jpg" alt="Dra. Renata Forti e Dr. Adriano Araujo Holanda" />
+            <img src="images/socios-dupla-5.jpg" alt="Dra. Renata Forti e Dr. Adriano Araujo Holanda" />
+            <img src="images/socios-dupla-6.jpg" alt="Dra. Renata Forti e Dr. Adriano Araujo Holanda" />
+            <img src="images/socios-dupla-7.jpg" alt="Dra. Renata Forti e Dr. Adriano Araujo Holanda" />
+          </div>
+          <button class="sc-btn sc-prev" aria-label="Foto anterior">&#8592;</button>
+          <button class="sc-btn sc-next" aria-label="Próxima foto">&#8594;</button>
+          <div class="sc-dots"></div>
         </div>
       </div>
 
@@ -2444,8 +2464,7 @@
       resetAuto();
 
       /* ── CARROSSEL SOBRE NÓS ── */
-      (() => {
-        const root = document.getElementById("sobreCarousel");
+      document.querySelectorAll(".sc").forEach((root) => {
         const track = root.querySelector(".sc-track");
         const dotsEl = root.querySelector(".sc-dots");
         const total = track.children.length;
@@ -2482,7 +2501,7 @@
           if (Math.abs(dx) > 40) go(cur + (dx < 0 ? 1 : -1));
         });
         go(0);
-      })();
+      });
 
       /* ── REVEAL ON SCROLL ── */
       const obs = new IntersectionObserver(
